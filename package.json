@@ -1,0 +1,20 @@
+{
+  "name": "sme-agendamentos",
+  "private": true,
+  "packageManager": "pnpm@9.15.5",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @sme/api --filter @sme/web dev",
+    "build": "corepack pnpm --filter @sme/api build && corepack pnpm --filter @sme/web build",
+    "lint": "corepack pnpm --recursive lint",
+    "typecheck": "corepack pnpm --recursive typecheck",
+    "db:generate": "corepack pnpm --filter @sme/api prisma:generate",
+    "db:migrate": "corepack pnpm --filter @sme/api prisma:migrate",
+    "db:seed": "corepack pnpm --filter @sme/api prisma:seed",
+    "db:studio": "corepack pnpm --filter @sme/api prisma:studio",
+    "infra:up": "docker compose up -d postgres redis pgadmin",
+    "infra:down": "docker compose down",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "db:backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/backup-postgres.ps1"
+  }
+}

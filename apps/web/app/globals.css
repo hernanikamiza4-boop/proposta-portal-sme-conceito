@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 159 25% 14%;
+  --paper: 90 14% 96%;
+  --forest: 153 38% 24%;
+  --lime: 77 63% 55%;
+  --coral: 8 55% 48%;
+  --line: 90 10% 86%;
+  --muted: 150 7% 43%;
+  --font-dm-sans: "Aptos", "Segoe UI", sans-serif;
+  --font-newsreader: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { background: hsl(var(--paper)); }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(201, 219, 171, .22), transparent 34rem),
+    hsl(var(--paper));
+  color: hsl(var(--ink));
+  font-family: var(--font-dm-sans);
+  letter-spacing: 0;
+}
+button, input, select, textarea { font: inherit; }
+::selection { color: #173a2b; background: #d7e9ae; }
